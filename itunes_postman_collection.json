@@ -1,0 +1,208 @@
+{
+  "info": {
+    "name": "Lab 4 iTunes Back-End (Flask + MySQL)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Вивід даних з таблиці (GET songs)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/songs",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "songs"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Вставка даних у таблицю (POST song)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Місто весни\",\n  \"duration_seconds\": 240,\n  \"price\": 1.49,\n  \"downloads_count\": 100,\n  \"album_id\": 1,\n  \"genre_id\": 2\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/songs",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "songs"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. Оновлення даних у таблиці (PUT song 1)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 1.99,\n  \"downloads_count\": 2000\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/songs/1",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "songs",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Видалення даних з таблиці (DELETE song 13)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/songs/13",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "songs",
+            "13"
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. Зв'язок M:1 (Країни -> Користувачі, Виконавці, Лейбли)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/countries/details",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "countries",
+            "details"
+          ]
+        }
+      }
+    },
+    {
+      "name": "5б. Зв'язок M:1 (Альбоми -> Пісні)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/albums/songs",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "albums",
+            "songs"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6. Зв'язок M:M зі стикувальної таблиці artist_song (Виконавці -> Пісні)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/artists/songs",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "artists",
+            "songs"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6б. Зв'язок M:M (Користувачі -> Завантажені пісні)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/users/downloads",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "users",
+            "downloads"
+          ]
+        }
+      }
+    }
+  ]
+}
