@@ -1,0 +1,384 @@
+{
+  "info": {
+    "name": "iTunes Lab 5 — Stored Programs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "POST Playlist (valid user_id=3)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/playlists",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "playlists"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test list\",\n  \"user_id\": 3\n}"
+        }
+      }
+    },
+    {
+      "name": "POST Playlist (invalid user_id=999 -> 400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/playlists",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "playlists"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ghost list\",\n  \"user_id\": 999\n}"
+        }
+      }
+    },
+    {
+      "name": "POST sp_insert_song (valid)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/procedures/songs",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "procedures",
+            "songs"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Місто весни\",\n  \"duration_seconds\": 240,\n  \"price\": 1.49,\n  \"downloads_count\": 100,\n  \"album_id\": 1,\n  \"genre_id\": 2\n}"
+        }
+      }
+    },
+    {
+      "name": "POST sp_insert_song (invalid price=0 -> 400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/procedures/songs",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "procedures",
+            "songs"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Bad song\",\n  \"duration_seconds\": 100,\n  \"price\": 0\n}"
+        }
+      }
+    },
+    {
+      "name": "POST sp_link_artist_song",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/procedures/artist-song",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "procedures",
+            "artist-song"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pseudonym\": \"Eminem\",\n  \"song_title\": \"Numb\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST sp_insert_nonames",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/procedures/nonames",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "procedures",
+            "nonames"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET sp_song_stats (price)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/procedures/song-stats/price",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "procedures",
+            "song-stats",
+            "price"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET sp_song_stats (downloads_count)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/procedures/song-stats/downloads_count",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "procedures",
+            "song-stats",
+            "downloads_count"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET sp_song_stats (invalid -> 400)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/procedures/song-stats/foo",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "procedures",
+            "song-stats",
+            "foo"
+          ]
+        }
+      }
+    },
+    {
+      "name": "POST sp_split_songs_cursor",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/procedures/split-songs",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "procedures",
+            "split-songs"
+          ]
+        }
+      }
+    },
+    {
+      "name": "DELETE sp_drop_split_tables",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/procedures/split-songs",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "procedures",
+            "split-songs"
+          ]
+        }
+      }
+    },
+    {
+      "name": "POST User ending with 00 (trigger -> 400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/users",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "users"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"bob00\",\n  \"email\": \"bob@example.com\",\n  \"registration_date\": \"2026-05-01\"\n}"
+        }
+      }
+    },
+    {
+      "name": "DELETE Genre (trigger deny -> 400)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/genres/12",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "genres",
+            "12"
+          ]
+        }
+      }
+    },
+    {
+      "name": "DELETE Song 13 (trigger log -> 200)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/songs/13",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "songs",
+            "13"
+          ]
+        }
+      }
+    }
+  ]
+}
